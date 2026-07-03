@@ -1,93 +1,112 @@
 # Student Record System
 
-A console-based Student Record Management System built with Python.
+A console-based **Student Record Management System** built with Python.
 
-This project allows users to manage student records through an interactive menu-driven interface. Users can add, view, search, update, and delete student records. All data is automatically saved and loaded between program sessions.
+This project allows users to manage student records through an interactive menu-driven interface. Users can add, view, search, update, and delete student records. All records are automatically saved and loaded between program sessions.
 
-## Features
+This project was built as part of my Python learning journey and follows a version-based development approach using Git and GitHub.
 
-### Student Management
+---
 
-* Add student records
+# Features
+
+## Student Management
+
+* Add new student records
 * View all student records
-* Search students by ID
-* Update student records
+* Search students by unique ID
+* Update existing student records
 * Delete student records
 * Display the top-performing student
-* Calculate average grades
+* Calculate average student grades
 
-### Unique Student IDs
+## Unique Student IDs
 
-* Automatically generates a unique ID for each student
-* Search, update, and delete operations use IDs for accurate record management
+* Automatically generates a unique ID for every student
+* Uses IDs for searching, updating, and deleting records
 
-### Data Persistence
+## Data Persistence
 
-* Save student records to a file
-* Automatically load records when the application starts
-* Maintain data between program sessions
+* Save records to a local file
+* Automatically load saved records when the application starts
+* Preserve data between program sessions
 
-### Input Validation
+## Input Validation
 
-* Integer input validation using `try/except`
-* Float input validation using `try/except`
-* Grade validation (0–100 range)
+* Integer input validation
+* Float input validation
+* Grade validation (0–100)
+* Prevents invalid user input using exception handling
 
-### Error Handling
+## Error Handling
 
 * Handles missing data files gracefully
 * Prevents operations on empty student records
-* Prevents invalid numeric input
+* Provides clear error messages for invalid input
 
-## Technologies Used
+---
 
-* Python
+# Technologies Used
+
+* Python 3
 * Functions
+* Modules
 * Lists
 * Dictionaries
 * Loops
-* Match Case Statements
+* Match-Case Statements
 * File Handling
 * Exception Handling
 * Git
 * GitHub
 
-## Project Structure
+---
+
+# Project Structure
 
 ```text
 Student_Record_System/
 │
-├── main.py
-├── record.txt
+├── main.py          # Application entry point
+├── students.py      # Student management functions
+├── storage.py       # File save/load operations
+├── helpers.py       # Helper & validation functions
+├── record.txt       # Student data
 ├── README.md
-├── .gitignore
+└── .gitignore
 ```
 
-## Requirements
+---
+
+# Requirements
 
 * Python 3.10 or higher
 
-## Installation
+---
 
-### Clone the Repository
+# Installation
+
+## Clone the repository
 
 ```bash
 git clone <repository-url>
 ```
 
-### Navigate to the Project Folder
+## Navigate into the project
 
 ```bash
 cd Student_Record_System
 ```
 
-### Run the Application
+## Run the application
 
 ```bash
 python main.py
 ```
 
-## Example Menu
+---
+
+# Example Menu
 
 ```text
 --- Student Record Management ---
@@ -102,9 +121,11 @@ python main.py
 0. Exit System
 ```
 
-## Version History
+---
 
-### v0.1.0
+# Version History
+
+## v0.1.0
 
 * Add student records
 * View student records
@@ -112,60 +133,105 @@ python main.py
 * Calculate average grades
 * Display top student
 
-### v0.2.0
+## v0.2.0
 
 * Added file persistence
-* Added automatic record loading
+* Added automatic data loading
 * Improved empty record handling
 * Improved top student calculation
-* Data is now saved between sessions
+* Records now persist between sessions
 
-### v0.3.0
+## v0.3.0
 
 * Added unique student IDs
 * Added update student functionality
 * Added delete student functionality
-* Added input validation helpers
+* Added reusable input validation helpers
 * Added grade validation (0–100)
-* Updated search operations to use IDs
-* Updated file storage to include student IDs
-* Improved overall record management
+* Updated file storage format to include IDs
+* Search operations now use student IDs
 
-## Roadmap
+## v0.4.0
 
-### v0.4.0
+### Refactoring & Code Organization
 
-* Search by both Name and ID
-* Save data using JSON
-* Improve file handling with context managers (`with open`)
+* Split the project into multiple Python modules
+* Created `students.py` for student operations
+* Created `storage.py` for file handling
+* Created `helpers.py` for validation and utility functions
+* Adopted `with open()` for safer file handling
+* Improved project architecture
+* Improved readability and maintainability
+
+---
+
+# Roadmap
+
+## v0.5.0
+
+* Store data using JSON
+* Search students by both Name and ID
+* Improve console table formatting
 * Student statistics and reporting
-* Code refactoring and optimization
 
-### v0.5.0
+## v0.6.0
+
+* Object-Oriented Programming (OOP)
+* Student class
+* Record Manager class
+* Cleaner application architecture
+
+## v1.0.0
 
 * Graphical User Interface (GUI)
 * Database integration
-* Advanced student management features
+* Advanced search and filtering
+* Professional desktop application
 
-## Learning Outcomes
+---
+
+# Learning Outcomes
 
 This project helped me practice:
 
 * Python Fundamentals
 * Functions
-* Lists and Dictionaries
-* CRUD Operations (Create, Read, Update, Delete)
+* Modular Programming
+* Lists & Dictionaries
+* CRUD Operations
 * File Handling
 * Exception Handling
 * Input Validation
-* Problem Solving
+* Code Refactoring
+* Project Organization
 * Git Workflow
 * GitHub Workflow
+* Semantic Versioning
 
-## Author
+---
+
+# Future Goals
+
+This project will continue to evolve as I learn more Python concepts, including:
+
+* JSON
+* Object-Oriented Programming (OOP)
+* Databases
+* GUI Development
+* Software Design Principles
+
+---
+
+# Author
 
 **Abdullah Javed**
 
+Bachelor's Student in Computer Science
+
 Aspiring Software Developer | AI Automation Engineer
 
-Email: [eduabdullah7@gmail.com](mailto:eduabdullah7@gmail.com)
+📧 **Email:** [eduabdullah7@gmail.com](mailto:eduabdullah7@gmail.com)
+
+---
+
+⭐ If you found this project interesting, consider giving it a star on GitHub!

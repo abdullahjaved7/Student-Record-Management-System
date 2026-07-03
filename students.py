@@ -90,7 +90,7 @@ def update_student(students):
 
             new_name = input("Enter new name: ")
             new_age = get_integer("Enter new age: ")
-            new_grades = get_float("Enter new grades: ")
+            new_grades = get_grades("Enter new grades: ")
 
             student.update({"name": new_name, "age": new_age, "grades": new_grades})
 

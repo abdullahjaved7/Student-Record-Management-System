@@ -1,0 +1,14 @@
+[
+    {
+        "id": 1,
+        "name": "Abdullah ",
+        "age": 20,
+        "grades": 90.0
+    },
+    {
+        "id": 2,
+        "name": "Anwaar",
+        "age": 23,
+        "grades": 98.0
+    }
+]

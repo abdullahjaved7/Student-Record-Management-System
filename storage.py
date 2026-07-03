@@ -1,33 +1,26 @@
 # File Handling *******************************************************************************
 
-Data_File = "record.txt"
+import json
+
+DATA_FILE = "data.json"
 
 
 def save_data(students):
 
-    with open(Data_File, "w") as file:
+    with open(DATA_FILE, "w", encoding="utf-8") as file:
 
-        for student in students:
-            file.write(
-                f"{student['id']},{student['name']},{student['age']},{student['grades']}\n"
-            )
+        json.dump(students, file, indent=4)
 
 
 def load_data(students):
     try:
-        with open(Data_File, "r") as file:
+        with open(DATA_FILE, "r", encoding="utf-8") as file:
 
-            for line in file:
-                line = line.strip()
-                parts = line.split(",")
-                student = {
-                    "id": int(parts[0]),
-                    "name": parts[1],
-                    "age": int(parts[2]),
-                    "grades": float(parts[3]),
-                }
-                students.append(student)
-            print("File loaded successfully :)")
+            loaded_students = json.load(file)
+            students.extend(loaded_students)
 
     except FileNotFoundError:
         print("No saved records found. Starting with an empty database.")
+
+    except json.JSONDecodeError:
+        print("The data file is corrupted. Starting with an empty database.")
