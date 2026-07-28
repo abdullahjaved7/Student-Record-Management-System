@@ -1,10 +1,10 @@
 # Student Record System
 
-A console-based **Student Record Management System** built with Python.
+A console-based **Student Record Management System** built with Python using **Object-Oriented Programming (OOP)** principles.
 
-This project allows users to manage student records through an interactive menu-driven interface. Users can add, view, search, update, and delete student records. Student data is automatically saved and loaded using **JSON**, ensuring persistence between program sessions.
+This project allows users to manage student records through an interactive menu-driven interface. Users can add, view, search, update, and delete student records. All records are automatically saved and loaded using JSON, ensuring data persists between program sessions.
 
-This project is part of my Python learning journey and is developed incrementally using **Git**, **GitHub**, and **Semantic Versioning**.
+The project was built as part of my Python learning journey and follows a version-based development approach using Git and GitHub while gradually applying professional software engineering practices.
 
 ---
 
@@ -12,56 +12,61 @@ This project is part of my Python learning journey and is developed incrementall
 
 ## Student Management
 
-- Add new student records
-- View all student records
-- Search students by unique ID
-- Update existing student records
-- Delete student records
-- Display the top-performing student
-- Calculate average student grades
+* Add new student records
+* View all student records
+* Search students by unique ID
+* Update existing student records
+* Delete student records
 
-## Unique Student IDs
+## Automatic Student IDs
 
-- Automatically generates a unique ID for every student
-- Uses IDs for searching, updating, and deleting records
+* Automatically generates a unique ID for every student
+* Prevents duplicate IDs
+* Uses IDs for searching, updating, and deleting records
 
-## JSON Data Storage
+## JSON Data Persistence
 
-- Stores student records in a JSON file
-- Automatically loads saved records on startup
-- Preserves data between program sessions
-- Human-readable data format using formatted JSON
+* Stores student records in `data.json`
+* Automatically loads records when the application starts
+* Automatically saves changes after every add, update, or delete operation
 
 ## Input Validation
 
-- Integer input validation
-- Float input validation
-- Grade validation (0–100)
-- Prevents invalid user input using exception handling
+* Integer input validation
+* Float input validation
+* Grade validation (0–100)
+* Prevents invalid user input using exception handling
 
 ## Error Handling
 
-- Handles missing data files gracefully
-- Detects corrupted JSON files
-- Prevents operations on empty student records
-- Displays user-friendly error messages
+* Handles missing data files gracefully
+* Handles corrupted JSON files
+* Provides clear messages for invalid operations
+
+## Object-Oriented Design
+
+* Encapsulation using private attributes
+* Getters and setters
+* Class methods
+* Object serialization (`to_dict()` / `from_dict()`)
+* Clear separation of responsibilities between classes
 
 ---
 
 # Technologies Used
 
-- Python 3
-- Functions
-- Modules
-- Lists
-- Dictionaries
-- JSON
-- Loops
-- Match-Case Statements
-- Exception Handling
-- Context Managers (`with`)
-- Git
-- GitHub
+* Python 3
+* Object-Oriented Programming (OOP)
+* Classes & Objects
+* Encapsulation
+* Class Methods
+* JSON
+* Lists
+* File Handling
+* Exception Handling
+* Modular Programming
+* Git
+* GitHub
 
 ---
 
@@ -70,11 +75,12 @@ This project is part of my Python learning journey and is developed incrementall
 ```text
 Student_Record_System/
 │
-├── main.py              # Application entry point
-├── students.py          # Student management operations
-├── storage.py           # JSON data persistence
-├── helpers.py           # Validation & utility functions
-├── students.json        # Student database
+├── main.py               # User interface and application entry point
+├── student.py            # Student class
+├── student_manager.py    # Business logic
+├── storage.py            # JSON persistence
+├── helpers.py            # Input validation helpers
+├── data.json             # Student database
 ├── README.md
 └── .gitignore
 ```
@@ -83,25 +89,25 @@ Student_Record_System/
 
 # Requirements
 
-- Python 3.10 or higher
+* Python 3.10 or higher
 
 ---
 
 # Installation
 
-## Clone the Repository
+## Clone the repository
 
 ```bash
 git clone <repository-url>
 ```
 
-## Navigate to the Project Folder
+## Navigate into the project
 
 ```bash
 cd Student_Record_System
 ```
 
-## Run the Application
+## Run the application
 
 ```bash
 python main.py
@@ -112,17 +118,44 @@ python main.py
 # Example Menu
 
 ```text
---- Student Record Management ---
+--- Student Record Management System ---
 
-1. Add Student Record
-2. View All Student Records
-3. Search Student Record
-4. Show Top Student
-5. Show Average Grades
-6. Delete Student Record
-7. Update Student Record
+1. Add a student
+2. Display all students
+3. Find a student
+4. Delete student's record
+5. Update student's record
 0. Exit System
 ```
+
+---
+
+# Project Architecture
+
+```text
+User
+ │
+ ▼
+main.py
+ │
+ ▼
+StudentManager
+ │
+ ├── Student Objects
+ │
+ └── storage.py
+       │
+       ▼
+    data.json
+```
+
+This architecture follows the principle of **Separation of Concerns**, where each module has a single responsibility:
+
+* **main.py** handles user interaction.
+* **StudentManager** manages business logic.
+* **Student** represents the student entity.
+* **storage.py** handles data persistence.
+* **helpers.py** provides reusable validation functions.
 
 ---
 
@@ -130,119 +163,119 @@ python main.py
 
 ## v0.1.0
 
-- Initial release
-- Add student records
-- View student records
-- Search student records
-- Calculate average grades
-- Display top student
+* Basic Student Record System
+* Add, View, Search students
+* Average grades
+* Top-performing student
 
 ## v0.2.0
 
-- Added file persistence
-- Automatic data loading
-- Improved empty record handling
-- Records persist between sessions
+* File persistence
+* Automatic loading of records
+* Improved error handling
 
 ## v0.3.0
 
-- Added unique student IDs
-- Added update student functionality
-- Added delete student functionality
-- Added reusable input validation
-- Added grade validation (0–100)
-- Search operations now use student IDs
+* Unique Student IDs
+* Update student records
+* Delete student records
+* Input validation
+* Search by Student ID
 
 ## v0.4.0
 
 ### Project Refactoring
 
-- Refactored into multiple Python modules
-- Added `students.py`
-- Added `storage.py`
-- Added `helpers.py`
-- Adopted context managers (`with open()`)
-- Improved project architecture and maintainability
+* Modular project structure
+* Separate modules for storage, helpers, and student operations
+* Improved maintainability
+* Cleaner architecture
 
 ## v0.5.0
 
-### JSON Storage
+### JSON Data Storage
 
-- Replaced text-based storage with JSON
-- Simplified save/load logic using the `json` module
-- Added JSON corruption handling (`JSONDecodeError`)
-- Improved data readability with formatted JSON
-- Updated project documentation
-
----
-
-# Roadmap
+* Replaced text-based storage with JSON
+* Implemented JSON serialization
+* Added `to_dict()` and `from_dict()`
+* Improved reliability of data persistence
 
 ## v0.6.0
 
-- Search students by both Name and ID
-- Improve console table formatting
-- Student statistics and reporting
+### Object-Oriented Architecture
 
-## v0.7.0
-
-- Refactor the project using Object-Oriented Programming (OOP)
-- Create `Student` class
-- Create `StudentManager` class
-- Improve project architecture
-
-## v1.0.0
-
-- Graphical User Interface (GUI)
-- Database integration
-- Advanced search and filtering
-- Professional desktop application
+* Refactored the project into a fully Object-Oriented design
+* Introduced the `Student` class
+* Introduced the `StudentManager` class
+* Implemented encapsulation using private attributes
+* Added getters and setters
+* Automatic ID generation handled by `StudentManager`
+* Improved separation of concerns
+* Refactored `main.py` into a lightweight controller
+* Automatic saving after add, update, and delete operations
+* Cleaner, more maintainable project architecture
 
 ---
 
 # Learning Outcomes
 
-This project helped me practice:
+This project helped me strengthen my understanding of:
 
-- Python Fundamentals
-- Functions
-- Modular Programming
-- Lists & Dictionaries
-- CRUD Operations
-- JSON Data Handling
-- File Handling
-- Exception Handling
-- Input Validation
-- Code Refactoring
-- Project Organization
-- Git & GitHub Workflow
-- Semantic Versioning
+* Python Fundamentals
+* Object-Oriented Programming (OOP)
+* Classes & Objects
+* Constructors
+* Encapsulation
+* Getters & Setters
+* Class Methods
+* JSON Serialization
+* Modular Programming
+* Separation of Concerns
+* Single Responsibility Principle (SRP)
+* Command–Query Separation (CQS)
+* File Handling
+* Exception Handling
+* Git Workflow
+* GitHub Workflow
+* Semantic Versioning
 
 ---
 
-# Future Learning Goals
+# Future Roadmap
 
-As I continue learning Python, I plan to explore:
+## v0.7.0
 
-- Object-Oriented Programming (OOP)
-- Databases (SQLite & PostgreSQL)
-- GUI Development
-- Software Design Principles
-- Unit Testing
-- REST APIs
+* Student statistics
+* Search by name
+* Sorting and filtering
+* Improved console formatting
+
+## v0.8.0
+
+* Unit testing with `unittest`
+* Logging
+* Better exception handling
+* Configuration management
+
+## v1.0.0
+
+* Graphical User Interface (GUI)
+* Database integration (SQLite)
+* Advanced search and filtering
+* Professional desktop application
 
 ---
 
 # Author
 
-**Abdullah Javed**
+**Muhammad Abdullah**
 
-Bachelor's Student in Computer Science
+Bachelor's Student in Electronics Engineering integrated with Computer Science
 
-Aspiring Software Developer | AI Automation Engineer
+Aspiring Software Engineer | AI Automation Engineer
 
-📧 **Email:** eduabdullah7@gmail.com
+📧 **Email:** [eduabdullah7@gmail.com](mailto:eduabdullah7@gmail.com)
 
 ---
 
-⭐ If you found this project helpful or interesting, consider giving it a **Star** on GitHub!
+⭐ If you found this project interesting, consider giving it a star on GitHub!

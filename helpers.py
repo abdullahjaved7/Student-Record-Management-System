@@ -27,7 +27,7 @@ def get_grades(prompt):
         print("Grades must be between 0 and 100.")
 
 
-def get_nxt_ID(students):
+def get_unique_id(students):
 
     max_id = 0
     for student in students:
