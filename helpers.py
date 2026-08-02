@@ -35,3 +35,12 @@ def get_unique_id(students):
             max_id = student["id"]
 
     return max_id + 1
+
+
+def print_students(students):
+    if students:
+        for student in students:
+            print(student)
+            print("-" * 30)
+    else:
+        print("Students not found.")
