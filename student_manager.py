@@ -37,6 +37,7 @@ class StudentManager:
         student = Student(student_id, name, age, grades)
         self.students.append(student)
         self._save()
+        return True
 
     def get_all_students(self):
         return self.students.copy()

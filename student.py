@@ -51,16 +51,16 @@ class Student:
         if name.strip():
             self.__name = name
         else:
-            print("Enter a valid name.")
+            raise ValueError("Enter a valid name.")
 
     def set_age(self, age):
         if 0 <= age <= 100:
             self.__age = age
         else:
-            print("Age must be between 0 - 100")
+            raise ValueError("Age must be between 0 - 100")
 
     def set_grades(self, grades):
         if 0 <= grades <= 100:
             self.__grades = grades
         else:
-            print("Grades must be between 0 - 100")
+            raise ValueError("Grades must be between 0 - 100")

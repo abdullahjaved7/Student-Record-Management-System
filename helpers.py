@@ -27,16 +27,6 @@ def get_grades(prompt):
         print("Grades must be between 0 and 100.")
 
 
-def get_unique_id(students):
-
-    max_id = 0
-    for student in students:
-        if student["id"] > max_id:
-            max_id = student["id"]
-
-    return max_id + 1
-
-
 def print_students(students):
     if students:
         for student in students:

@@ -4,7 +4,7 @@ def print_students(students):
             print(student)
             print("-" * 30)
     else:
-        print("Students not found.")
+        print("No student records available.")
 
 
 def display_statistics(manager):
@@ -21,4 +21,4 @@ def display_statistics(manager):
         print("-" * 10)
         print(manager.get_bottom_student())
     else:
-        print("Students not found.")
+        print("No student records available.")
