@@ -1,5 +1,3 @@
-# File Handling *******************************************************************************
-
 from student import Student
 
 import json
