@@ -1,0 +1,13 @@
+.git
+.venv
+.env
+*.db
+data.json
+frontend/node_modules
+frontend/dist
+**/__pycache__
+.pytest_cache
+htmlcov
+.coverage
+json_practice.py
+web_practice
