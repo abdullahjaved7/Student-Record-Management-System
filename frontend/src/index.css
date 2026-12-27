@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --paper: #f3efe6;
+  --ink: #1b1914;
+  --muted: #6d675c;
+  --line: #e3dccf;
+  --card: #fffcf7;
+  --sidebar: #172033;
+  --sidebar-text: #efe8dc;
+  --sidebar-muted: #b7c0d1;
+  --accent: #b85c38;
+  --accent-ink: #fff8f3;
+  --good: #1f6b4a;
+  --bad: #8f3030;
+  --warn: #8a5a12;
+  --shadow: 0 18px 40px rgba(27, 25, 20, 0.06);
+}
+
+.dark {
+  --paper: #10141c;
+  --ink: #f3efe6;
+  --muted: #b1aa9e;
+  --line: #2c3446;
+  --card: #181e2a;
+  --sidebar: #0c1018;
+  --sidebar-text: #f3efe6;
+  --sidebar-muted: #9aa6ba;
+  --accent: #e08a62;
+  --accent-ink: #1b120e;
+  --good: #7dcea0;
+  --bad: #f0a0a0;
+  --warn: #e0b15a;
+  --shadow: none;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Outfit, "Avenir Next", "Segoe UI", sans-serif;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: white;
+    color: black;
+  }
+}
