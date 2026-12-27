@@ -13,7 +13,7 @@ Browser (React)
                 -> PostgreSQL
 ```
 
-SQLite is supported for local development when PostgreSQL is not available. Docker Compose runs PostgreSQL.
+PostgreSQL is the application database. Docker Compose starts it, and a local PostgreSQL server can be used with the same connection string. SQLite remains available when PostgreSQL is not installed.
 
 ## Business rules preserved
 

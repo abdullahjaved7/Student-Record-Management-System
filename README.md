@@ -39,6 +39,14 @@ pip install -r backend/requirements-dev.txt
 cp .env.example .env
 ```
 
+PostgreSQL can also be run locally without Docker. After creating a database named `srms`, keep the PostgreSQL `DATABASE_URL` from `.env.example`, apply migrations, and import JSON records:
+
+```bash
+cd backend
+../.venv/bin/alembic upgrade head
+../.venv/bin/python -m app.db.import_json ../data.json
+```
+
 For a local run without PostgreSQL, set this in `.env`:
 
 ```bash
